@@ -6,6 +6,9 @@ The entry text is frozen and checked byte-for-byte (SHA-256) before
 anything is written, so a typo can never silently change it.
 
 Pure Python standard library only.
+
+# The entry line below is frozen: if ENTRY_TEXT ever changes,
+# EXPECTED_SHA256 must be recomputed from the new text first.
 """
 
 import hashlib
