@@ -21,17 +21,21 @@ EXPECTED_SHA256 = "2da8699c97c06f49c397c8914d9b8a9edc251420f2cd06a851d95134024c7
 MAX_CHARS = 200
 
 
-def build_entry():
-    """Return the exact entry text after validation."""
-    text = ENTRY_TEXT
+def validate_entry(text):
+    """Check one candidate line and return its SHA-256 digest."""
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
-
     if len(text) > MAX_CHARS:
         raise ValueError(
             "entry is %d chars, over the %d-char limit" % (len(text), MAX_CHARS)
         )
-    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def build_entry():
+    """Return the exact entry text after validation."""
+    text = ENTRY_TEXT
+    digest = validate_entry(text)
     if digest != EXPECTED_SHA256:
         raise ValueError("entry text drifted from frozen SHA-256: %s" % digest)
     return text
